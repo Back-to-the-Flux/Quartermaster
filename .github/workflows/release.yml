@@ -39,7 +39,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           # the bullets under "## <version>", up to the next heading; Cranky shows them as "What's new"
-          tr -d '' < CHANGELOG.md | awk -v h="## ${version}" '$0==h{on=1;next} /^## /{on=0} on' | sed '/./,$!d' > notes.md
+          tr -d '\r' < CHANGELOG.md | awk -v h="## ${version}" '$0==h{on=1;next} /^## /{on=0} on' | sed '/./,$!d' > notes.md
           if ! grep -q '^- ' notes.md; then
             echo "CHANGELOG.md has no bullets under '## ${version}'"
             exit 1
