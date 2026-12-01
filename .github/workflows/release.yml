@@ -1,0 +1,40 @@
+# Pushing a tag vX.Y.Z publishes a GitHub release with Quartermaster-vX.Y.Z.zip, ready for a mod manager
+# (modinfo.ini and reframework/ at the zip root). The tag must match "version=" in modinfo.ini.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches modinfo.ini
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! tr -d '\r' < modinfo.ini | grep -qx "version=${version}"; then
+            echo "Tag ${GITHUB_REF_NAME} does not match modinfo.ini:"
+            grep "^version=" modinfo.ini
+            exit 1
+          fi
+
+      - name: Package
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          git archive --format=tar -o mod.tar HEAD
+          mkdir pkg && tar -xf mod.tar -C pkg
+          # Mod managers list mods by modinfo's name=; add the version so it shows there. CRLF like the local builds.
+          sed -i 's/\r$//' pkg/modinfo.ini
+          sed -i "s/^name=.*/& ${version}/; s/\$/\r/" pkg/modinfo.ini
+          (cd pkg && zip -r -X "../Quartermaster-${GITHUB_REF_NAME}.zip" .)
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: Quartermaster-${{ github.ref_name }}.zip
+          generate_release_notes: true

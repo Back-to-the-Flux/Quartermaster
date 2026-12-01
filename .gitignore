@@ -1,0 +1,6 @@
+# loose files dropped at the top of the folder (screenshots, test zips) are not part of the mod
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.zip

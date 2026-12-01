@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# not part of the mod: left out of release zips (a mod manager copies everything in the zip into the game folder)
+.github export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+README.md export-ignore
+LICENSE export-ignore
