@@ -1,5 +1,6 @@
 # Pushing a tag vX.Y.Z publishes a GitHub release with Quartermaster-vX.Y.Z.zip, ready for a mod manager
-# (modinfo.ini and reframework/ at the zip root). The tag must match "version=" in modinfo.ini.
+# (modinfo.ini and reframework/ at the zip root). The tag must match "version=" in modinfo.ini, and
+# CHANGELOG.md needs a "## X.Y.Z" section of bullets: they become the release notes.
 name: Release
 
 on:
@@ -34,7 +35,18 @@ jobs:
           sed -i "s/^name=.*/& ${version}/; s/\$/\r/" pkg/modinfo.ini
           (cd pkg && zip -r -X "../Quartermaster-${GITHUB_REF_NAME}.zip" .)
 
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # the bullets under "## <version>", up to the next heading; Cranky shows them as "What's new"
+          tr -d '' < CHANGELOG.md | awk -v h="## ${version}" '$0==h{on=1;next} /^## /{on=0} on' | sed '/./,$!d' > notes.md
+          if ! grep -q '^- ' notes.md; then
+            echo "CHANGELOG.md has no bullets under '## ${version}'"
+            exit 1
+          fi
+          cat notes.md
+
       - uses: softprops/action-gh-release@v3
         with:
           files: Quartermaster-${{ github.ref_name }}.zip
-          generate_release_notes: true
+          body_path: notes.md

@@ -1,4 +1,4 @@
--- Quartermaster 2.17.0 - part of the Hoarder Deluxe collection (Dragon's Dogma 2, REFramework Lua)
+-- Quartermaster 2.17.1 - part of the Hoarder Deluxe collection (Dragon's Dogma 2, REFramework Lua)
 -- Formerly "StorageStacker"; its settings (StorageStacker.json) are carried over on first run.
 -- At home or inn storage, a panel beside the storage screen manages each party member's LOADOUT (keep amounts).
 -- Deposit: the hotkey (F6 by default) puts the selected member's items into storage where storage already has a
@@ -29,7 +29,7 @@
 
 local MOD = "Quartermaster"
 local COLLECTION = "Hoarder Deluxe"
-local VERSION = "2.17.0"
+local VERSION = "2.17.1"
 local CONFIG_FILE = MOD .. ".json"
 local OLD_CONFIG_FILE = "StorageStacker.json" -- settings file of the former name
 local PLAYER_ID = 2891076981
